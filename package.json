@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "description": "FDM printing toolkit",
   "author": "ayan4m1 <andrew@bulletlogic.com>",
+  "type": "module",
   "license": "MIT",
   "scripts": {
     "build": "cross-env NODE_ENV=production webpack",
