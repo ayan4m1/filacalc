@@ -5,7 +5,8 @@ import {
   Row,
   Container,
   Spinner,
-  ProgressBar
+  ProgressBar,
+  Card
 } from 'react-bootstrap';
 
 import { Calculator } from '../components/Calculator';
@@ -117,14 +118,19 @@ export default function FilamentUsage() {
     <Calculator>
       <Calculator.Heading title="Filament Usage" />
       <Calculator.Description>
-        <p>
-          Use this calculator to determine how much filament a given print will
-          consume.
-        </p>
-        <p>
-          You can either enter the filament length manually or parse a G-code
-          file to derive this information.
-        </p>
+        <Card body>
+          <Card.Title>
+            Use this calculator to determine how much filament a given print
+            will consume.
+          </Card.Title>
+          <p>
+            You can either enter the filament length manually or select a G-code
+            file (.gcode or .gcode.3mf) to derive this information.
+          </p>
+          <p className="mb-0">
+            Files are parsed in your browser, never sent to a server.
+          </p>
+        </Card>
       </Calculator.Description>
       <Form>
         <Form.Group>
@@ -134,9 +140,6 @@ export default function FilamentUsage() {
             onChange={parser.handleChange}
             type="file"
           />
-          <Form.Text className="text-muted">
-            Files are parsed in your browser, not sent to a server.
-          </Form.Text>
           <Form.Control.Feedback type="invalid">
             Unable to parse the selected file.
           </Form.Control.Feedback>
