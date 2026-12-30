@@ -58,12 +58,17 @@ const router = createHashRouter([
     ]
   }
 ]);
-const root = createRoot(document.getElementById('root'));
 
-root.render(
-  <SettingsProvider>
-    <Suspense fallback={<SuspenseFallback />}>
-      <RouterProvider router={router} />
-    </Suspense>
-  </SettingsProvider>
-);
+const rootElem = document.getElementById('root');
+
+if (rootElem) {
+  const root = createRoot(rootElem);
+
+  root.render(
+    <SettingsProvider>
+      <Suspense fallback={<SuspenseFallback />}>
+        <RouterProvider router={router} />
+      </Suspense>
+    </SettingsProvider>
+  );
+}
