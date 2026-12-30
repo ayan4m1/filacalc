@@ -6,9 +6,7 @@ export const SettingsContext = createContext<SettingsContextType>({
   spools: [],
   filamentDiameter: 1.75,
   setFilamentDiameter: () => {},
-  findSpool: () => {
-    return undefined;
-  },
+  findSpool: () => undefined,
   addSpool: () => {},
   updateSpool: () => {},
   removeSpool: () => {},

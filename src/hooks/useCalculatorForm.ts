@@ -1,5 +1,5 @@
+import { useMemo } from 'react';
 import { FormikTouched, FormikValues, useFormik } from 'formik';
-import { useEffect, useState } from 'react';
 
 type CalculatorFormOpts<V, R> = {
   initialValues: V;
@@ -14,30 +14,26 @@ export default function useCalculatorForm<V extends FormikValues, R>({
   shouldShow,
   validate
 }: CalculatorFormOpts<V, R>) {
-  const [results, setResults] = useState<R>();
-  const [errors, setErrors] = useState<string[]>([]);
-
   const formik = useFormik<V>({ initialValues, onSubmit: () => {} });
   const { values, touched } = formik;
-
-  useEffect(() => {
+  const errors = useMemo<string[]>(() => {
     if (!shouldShow(values, touched)) {
-      // eslint-disable-next-line
-      setErrors([]);
-      setResults(undefined);
-      return;
+      return [];
     }
 
-    const validationResults = validate(values);
+    return validate(values);
+  }, [values, touched, shouldShow, validate]);
+  const results = useMemo<R | undefined>(() => {
+    if (!shouldShow(values, touched)) {
+      return undefined;
+    }
 
-    if (validationResults.length > 0) {
-      setErrors(validationResults);
-      setResults(undefined);
+    if (errors.length > 0) {
+      return undefined;
     } else {
-      setErrors([]);
-      setResults(calculate(values));
+      return calculate(values);
     }
-  }, [values, touched, shouldShow, validate, calculate, setResults]);
+  }, [errors.length, values, touched, shouldShow, calculate]);
 
   return {
     formik,
