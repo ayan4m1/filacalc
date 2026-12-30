@@ -73,6 +73,7 @@ export type SpoolDimensionsForm = {
 export type FilamentUsageForm = {
   material: string;
   diameter: number;
+  quantity: number;
   length: number;
   price: number;
   customMaterialDensity: number;

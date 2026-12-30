@@ -26,6 +26,7 @@ export default function FilamentUsage() {
     initialValues: {
       material: '',
       diameter: filamentDiameter,
+      quantity: 1,
       length: 0,
       price: 0,
       customMaterialDensity: 0
@@ -53,12 +54,17 @@ export default function FilamentUsage() {
         result.push('Filament diameter must be greater than zero.');
       }
 
+      if (vals.quantity < 1) {
+        result.push('Quantity must be at least one.');
+      }
+
       return result;
     }, []),
     calculate: useCallback((vals) => {
       const volume =
-        (Math.PI * Math.pow(vals.diameter / 2.0, 2) * (vals.length * 1e3)) /
-        1e3;
+        ((Math.PI * Math.pow(vals.diameter / 2.0, 2) * (vals.length * 1e3)) /
+          1e3) *
+        vals.quantity;
       const density =
         (vals.material !== 'custom'
           ? getMaterial(vals.material)?.density
@@ -192,6 +198,16 @@ export default function FilamentUsage() {
             onBlur={handleBlur}
             onChange={handleChange}
             value={values.length}
+          />
+        </Form.Group>
+        <Form.Group>
+          <Form.Label>Quantity</Form.Label>
+          <Form.Control
+            min="1"
+            name="quantity"
+            onBlur={handleBlur}
+            onChange={handleChange}
+            value={values.quantity}
           />
         </Form.Group>
         <Form.Group>
