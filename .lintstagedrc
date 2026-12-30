@@ -1,5 +1,4 @@
 {
-  "*.ts": "eslint",
-  "*.tsx": "eslint",
+  "*.{ts,tsx}": "eslint",
   "*.scss": "stylelint"
 }

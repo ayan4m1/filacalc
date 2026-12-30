@@ -1,5 +1,5 @@
 {
   "customSyntax": "postcss-scss",
   "defaultSeverity": "warning",
-  "extends": "stylelint-config-recommended"
+  "extends": "stylelint-config-standard-scss"
 }

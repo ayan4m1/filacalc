@@ -6,7 +6,8 @@ import {
   faHeart,
   faDatabase,
   faRuler,
-  faGauge
+  faGauge,
+  faSprayCan
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
@@ -54,6 +55,9 @@ export default function Header() {
                 </Dropdown.Item>
               </Dropdown.Menu>
             </Dropdown>
+            <Nav.Link as={Link} to="/flow">
+              <FontAwesomeIcon icon={faSprayCan} /> Volumetric Flow
+            </Nav.Link>
             <Nav.Link as={Link} to="/extruder">
               <FontAwesomeIcon icon={faRulerHorizontal} /> Extruder Calibration
             </Nav.Link>
